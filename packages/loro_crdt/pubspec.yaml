@@ -2,7 +2,7 @@ name: loro_crdt
 description: >-
   Dart bindings for Loro, a high-performance CRDT library for local-first,
   collaborative apps. Runs on Android, iOS, macOS, Windows, Linux and the web.
-version: 0.1.1
+version: 0.1.2
 repository: https://github.com/dspiteself/loro-dart/tree/main/packages/loro_crdt
 issue_tracker: https://github.com/dspiteself/loro-dart/issues
 topics: [crdt, local-first, collaboration, ffi, wasm]

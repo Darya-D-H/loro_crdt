@@ -33,6 +33,9 @@ pub(crate) const TAG_CONTAINER: u8 = 10;
 /// Marks a missing value (`Option::None`), distinct from `null`.
 pub(crate) const TAG_ABSENT: u8 = 11;
 
+/// The same limit as Loro's own JSON decoder.
+const MAX_VALUE_DEPTH: usize = 128;
+
 pub struct Writer {
     buf: Vec<u8>,
     /// Container handles written into `buf`, owned by whoever decodes it.
@@ -124,8 +127,17 @@ impl Writer {
         self.str(&cid.to_string());
     }
 
+    /// Peers can send values nested deeply enough to overflow the stack, so
+    /// anything below `MAX_VALUE_DEPTH` levels reads as null.
     pub fn value(&mut self, v: &LoroValue) {
+        self.value_at(v, 0)
+    }
+
+    fn value_at(&mut self, v: &LoroValue, depth: usize) {
         match v {
+            LoroValue::List(_) | LoroValue::Map(_) if depth >= MAX_VALUE_DEPTH => {
+                self.u8(TAG_NULL)
+            }
             LoroValue::Null => self.u8(TAG_NULL),
             LoroValue::Bool(false) => self.u8(TAG_FALSE),
             LoroValue::Bool(true) => self.u8(TAG_TRUE),
@@ -149,7 +161,7 @@ impl Writer {
                 self.u8(TAG_LIST);
                 self.len(list.len());
                 for item in list.iter() {
-                    self.value(item);
+                    self.value_at(item, depth + 1);
                 }
             }
             LoroValue::Map(map) => {
@@ -159,7 +171,7 @@ impl Writer {
                 self.len(entries.len());
                 for (k, v) in entries {
                     self.str(k);
-                    self.value(v);
+                    self.value_at(v, depth + 1);
                 }
             }
             LoroValue::Container(cid) => {

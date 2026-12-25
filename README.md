@@ -4,6 +4,8 @@
 >
 > Version 0.1.1 is upstream 0.1.0 with Loro 1.21.3 instead of 1.16.2, the one-character fix that needs, updated third-party notices, and a test for damaged updates. In Loro 1.16.2, a damaged update could leave an open document unusable. Not published on pub.dev.
 >
+> Version 0.1.2 also limits how deeply values can be nested when they are read: anything below 128 levels reads as null. Without a limit, an update from a peer could crash the app. A test covers it.
+>
 > The prebuilt web module is unchanged and still contains Loro 1.16.2. Nibroom doesn't use it. The rest of this README is upstream's.
 
 Bindings for the [Loro](https://loro.dev) CRDT library (1.16.2) on every
