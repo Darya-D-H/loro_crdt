@@ -1,5 +1,11 @@
 # Loro for Dart and Flutter
 
+> **Fork of [dspiteself/loro-dart](https://github.com/dspiteself/loro-dart), maintained for [Nibroom](https://github.com/Darya-D-H/nibroom); tracks Loro 1.21.x.**
+>
+> Version 0.1.1 is upstream 0.1.0 with Loro 1.21.3 instead of 1.16.2, the one-character fix that needs, updated third-party notices, and a test for damaged updates. In Loro 1.16.2, a damaged update could leave an open document unusable. Not published on pub.dev.
+>
+> The prebuilt web module is unchanged and still contains Loro 1.16.2. Nibroom doesn't use it. The rest of this README is upstream's.
+
 Bindings for the [Loro](https://loro.dev) CRDT library (1.16.2) on every
 platform Dart runs on.
 
